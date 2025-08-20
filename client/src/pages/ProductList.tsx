@@ -25,7 +25,7 @@ export const ProductList = (): JSX.Element => {
           <Breadcrumb>
             <BreadcrumbList>
               {breadcrumbItems.map((item, index) => (
-                <React.Fragment key={index}>
+                <React.Fragment key={`breadcrumb-${item.href}-${index}`}>
                   <BreadcrumbItem>
                     <BreadcrumbLink
                       href={item.href}

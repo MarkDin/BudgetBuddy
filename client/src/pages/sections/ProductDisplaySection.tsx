@@ -140,13 +140,13 @@ const products = [
 ];
 
 const paginationItems = [
-  { page: 1, active: true },
-  { page: 2, active: false },
-  { page: 3, active: false },
-  { page: 4, active: false },
-  { page: 5, active: false },
-  { type: "ellipsis" },
-  { page: 33, active: false },
+  { page: 1, active: true, id: 'page-1' },
+  { page: 2, active: false, id: 'page-2' },
+  { page: 3, active: false, id: 'page-3' },
+  { page: 4, active: false, id: 'page-4' },
+  { page: 5, active: false, id: 'page-5' },
+  { type: "ellipsis", id: 'ellipsis-1' },
+  { page: 33, active: false, id: 'page-33' },
 ];
 
 export const ProductDisplaySection = (): JSX.Element => {
@@ -359,10 +359,10 @@ export const ProductDisplaySection = (): JSX.Element => {
                   <ChevronLeftIcon className="w-[15px] h-[15px]" />
                 </PaginationPrevious>
 
-                {paginationItems.map((item, index) =>
+                {paginationItems.map((item) =>
                   item.type === "ellipsis" ? (
                     <PaginationEllipsis
-                      key={index}
+                      key={item.id}
                       className="w-[22px] h-[22px] flex items-center justify-center"
                     >
                       <span className="[font-family:'Poppins',Helvetica] font-normal text-black text-xs leading-3">
@@ -370,7 +370,7 @@ export const ProductDisplaySection = (): JSX.Element => {
                       </span>
                     </PaginationEllipsis>
                   ) : (
-                    <PaginationItem key={item.page}>
+                    <PaginationItem key={item.id}>
                       <PaginationLink
                         className={`w-[22px] h-[22px] flex items-center justify-center rounded-[40px] ${
                           item.active
