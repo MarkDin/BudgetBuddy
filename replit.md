@@ -52,17 +52,35 @@ shared/
 - Environment variable management
 - CORS and security headers
 
+## Multi-Page Architecture for Figma Projects
+When working with Figma projects that have multiple layers/pages, here's the recommended approach:
+
+1. **Page Organization**: Each Figma layer becomes a React component in `client/src/pages/`
+2. **Routing Setup**: Use Wouter for client-side routing with proper URL patterns
+3. **Shared Components**: Common elements (headers, footers) go in `client/src/pages/sections/`
+4. **Asset Management**: Figma assets are stored in `client/public/figmaAssets/`
+5. **State Management**: Use TanStack Query for data sharing between pages
+
+## Current Pages Implementation
+- `/` - Product List (商品列表页)
+- `/product/:id` - Product Detail (商品详情页)
+- Additional pages can be added following the same pattern
+
 ## Recent Changes
-- Project migrated from Figma to Replit environment
-- Fixed React warnings and key issues
-- Ensured proper component structure
-- Set up development environment with all dependencies
+- Project migrated from Figma to Replit environment  
+- Fixed React warnings and key issues in components
+- Added ProductDetail page with proper routing
+- Implemented clickable product cards with navigation
+- Set up multi-page architecture for Figma layers
+- Created comprehensive product detail layout
 
 ## User Preferences
-- N/A (to be updated as preferences are expressed)
+- Multi-language support (Chinese/English)
+- Focus on proper Figma-to-React migration patterns
+- Emphasis on clean, maintainable multi-page structure
 
-## Next Steps
-- Fix React warnings in ProductDisplaySection pagination
-- Implement actual API endpoints for product data
-- Add database integration for products
-- Complete authentication system
+## Next Steps  
+- Add more Figma layers as additional pages
+- Implement proper data flow between pages
+- Add page transitions and animations
+- Complete responsive design for all pages

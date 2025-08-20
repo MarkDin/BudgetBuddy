@@ -313,7 +313,8 @@ export const ProductDisplaySection = (): JSX.Element => {
                     .map((product, colIndex) => (
                       <Card
                         key={product.id}
-                        className="border-[#e7e7e7] relative"
+                        className="border-[#e7e7e7] relative cursor-pointer hover:shadow-lg transition-shadow"
+                        onClick={() => window.location.href = `/product/${product.id}`}
                       >
                         <CardContent className="p-0">
                           <img
